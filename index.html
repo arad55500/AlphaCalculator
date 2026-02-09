@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ALPHA-84 Blue Retro Graphing Calculator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Audiowide&family=IBM+Plex+Mono:wght@400;600&family=VT323&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="bg-layer"></div>
+    <div class="app-viewport">
+      <div id="app-fit" class="app-fit">
+        <main class="layout">
+          <section class="calculator">
+            <header class="brand">
+              <p class="series">ALPHA LABS</p>
+              <h1>ALPHA-84 Plus</h1>
+              <p class="tagline">Retro Graphing Calculator Clone</p>
+            </header>
+
+            <section class="display-bezel">
+              <div class="status-bar">
+                <span id="status-mode">DEG</span>
+                <span id="status-screen">HOME</span>
+                <span id="status-message"></span>
+              </div>
+
+              <section class="lcd" aria-live="polite">
+                <section id="panel-home" class="panel active"></section>
+                <section id="panel-yedit" class="panel"></section>
+                <section id="panel-window" class="panel"></section>
+                <section id="panel-table" class="panel"></section>
+                <section id="panel-mode" class="panel"></section>
+                <section id="panel-graph" class="panel graph-panel">
+                  <canvas id="graph-canvas" aria-label="Graph canvas"></canvas>
+                  <div id="graph-info" class="graph-info"></div>
+                </section>
+              </section>
+            </section>
+
+            <section class="keypad">
+              <button class="key util" data-action="SECOND">2ND</button>
+              <button class="key util" data-action="MODE">MODE</button>
+              <button class="key nav" data-action="YEDIT">Y=</button>
+              <button class="key nav" data-action="WINDOW">WINDOW</button>
+              <button class="key nav" data-action="ZOOM_STD" data-alt-action="ZOOM_IN">ZOOM</button>
+              <button class="key nav" data-action="TRACE">TRACE</button>
+              <button class="key nav" data-action="GRAPH">GRAPH</button>
+              <button class="key nav" data-action="TABLE">TABLE</button>
+
+              <button class="key util" data-action="DEL">DEL</button>
+              <button class="key util" data-action="CLEAR">CLEAR</button>
+              <button class="key fn" data-insert="sin(" data-alt-insert="asin(">sin</button>
+              <button class="key fn" data-insert="cos(" data-alt-insert="acos(">cos</button>
+              <button class="key fn" data-insert="tan(" data-alt-insert="atan(">tan</button>
+              <button class="key op" data-insert="^">^</button>
+              <button class="key fn" data-insert="sqrt(">sqrt</button>
+              <button class="key op" data-insert="(">(</button>
+
+              <button class="key op" data-insert=")">)</button>
+              <button class="key fn" data-insert="log(" data-alt-insert="10^(">log</button>
+              <button class="key fn" data-insert="ln(" data-alt-insert="exp(">ln</button>
+              <button class="key fn" data-insert="abs(">|x|</button>
+              <button class="key fn" data-insert="nPr(" data-alt-insert="nCr(">nPr</button>
+              <button class="key fn" data-insert="π">pi</button>
+              <button class="key fn" data-insert="x">x,T</button>
+              <button class="key util" data-action="STO">STO▶</button>
+
+              <button class="key num" data-insert="7">7</button>
+              <button class="key num" data-insert="8">8</button>
+              <button class="key num" data-insert="9">9</button>
+              <button class="key op" data-insert="/">÷</button>
+              <button class="key num" data-insert="4">4</button>
+              <button class="key num" data-insert="5">5</button>
+              <button class="key num" data-insert="6">6</button>
+              <button class="key op" data-insert="*">x</button>
+
+              <button class="key num" data-insert="1">1</button>
+              <button class="key num" data-insert="2">2</button>
+              <button class="key num" data-insert="3">3</button>
+              <button class="key op" data-insert="-">-</button>
+              <button class="key num wide" data-insert="0">0</button>
+              <button class="key num" data-insert=".">.</button>
+              <button class="key op" data-insert="+">+</button>
+              <button class="key util" data-insert="Ans">Ans</button>
+
+              <button class="key util" data-action="HOME">HOME</button>
+              <button class="key util" data-action="LEFT">◀</button>
+              <button class="key util" data-action="UP">▲</button>
+              <button class="key util" data-action="DOWN">▼</button>
+              <button class="key util" data-action="RIGHT">▶</button>
+              <button class="key util" data-action="ZOOM_OUT">ZOOM-</button>
+              <button class="key util" data-action="ZOOM_IN">ZOOM+</button>
+              <button class="key enter" data-action="ENTER">ENTER</button>
+            </section>
+          </section>
+
+          <aside class="sidebar">
+            <h2>Quick Guide</h2>
+            <p>
+              Core TI-style screens are here: <strong>HOME</strong>, <strong>Y=</strong>,
+              <strong>WINDOW</strong>, <strong>TABLE</strong>, and <strong>GRAPH</strong>.
+            </p>
+            <p>
+              Use <strong>2ND</strong> for inverse trig and alternate keys. In GRAPH mode,
+              arrows pan the viewport or move trace.
+            </p>
+            <p>
+              Keyboard support: numbers/operators, <code>Enter</code>, <code>Backspace</code>,
+              arrows, <code>g</code> (graph), <code>y</code> (Y=), <code>w</code> (window),
+              <code>t</code> (table), <code>m</code> (mode).
+            </p>
+            <p>
+              Store values with <code>STO▶</code> (example: <code>42-&gt;A</code>), then use
+              variables <code>A..Z</code> in expressions.
+            </p>
+            <p>
+              Mobile tip: use landscape mode for full keypad comfort. Buttons are touch-optimized
+              and high-contrast for fast thumb input.
+            </p>
+          </aside>
+        </main>
+        <footer class="site-credit">
+          <p>
+            Made by Arad Okanin |
+            <a href="https://aradokanin.com" target="_blank" rel="noreferrer">aradokanin.com</a>,
+            get a <strong>FREE</strong> website for your business at
+            <a href="https://wahoster.com" target="_blank" rel="noreferrer">wahoster.com</a>
+          </p>
+        </footer>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
